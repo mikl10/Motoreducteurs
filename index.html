@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Équivalences motoréducteurs</title>
+<meta name="claude:search" content="Outil de correspondance entre motoréducteurs et réducteurs SEW, Nord, Bonfiglioli, Motovario et génériques NMRV. On calcule rapport et couple, on décode une désignation, puis on compare les fixations de sortie (diamètre d'arbre plein ou creux, clavette, bride) pour savoir si un modèle peut remplacer l'autre. Fiches illustrées par série, schémas cotés, base de données éditable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1517);--ink:light-dark(#14161a,#e8eef0);--mut:light-dark(#5a646b,#9aa8ad);--rule:light-dark(#dfe4e6,#26343a);--band:light-dark(#0b5d63,#0a3f44);--acc:#ff6b35;--soft:light-dark(#eef5f5,#152225);--motor:light-dark(#8a969c,#5c6a70);--ok:light-dark(#0b7a4b,#4fd49a);--mid:light-dark(#a15c00,#ffb45c);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px);font-weight:700}
+h2{font-size:clamp(24px,3vw,32px);font-weight:600;margin-bottom:6px}
+h3{font-size:19px;font-weight:600}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#fff}
+.top p{margin:8px 0 0;max-width:70ch;opacity:.88}
+nav{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:14px}
+nav a{color:#fff;font-weight:600;text-decoration-color:#ffffff60;min-height:32px;display:inline-flex;align-items:center}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);margin-top:28px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;align-content:start}
+label{display:grid;gap:4px;font-size:14px;font-weight:500}
+.top label{color:#d9ecec}
+.full{grid-column:1/-1}
+input,select,textarea{font:16px Barlow,sans-serif;padding:10px 12px;min-height:44px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);width:100%}
+.top input,.top select{border-color:#ffffff40;background:#ffffff14;color:#fff}
+select option,select optgroup{color:#14161a;background:#fff}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--rule);background:var(--soft);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#1a0d06}
+button.lnk{min-height:36px;padding:0 10px;font-size:14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:#ffffff14;border-color:#ffffff40;color:#fff;font-weight:500}
+.seg button[aria-pressed=true]{background:#fff;color:var(--band);border-color:#fff;font-weight:700}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#ffffff30;border-radius:8px;overflow:hidden}
+.figs div{background:var(--band);padding:14px 16px}
+.figs b{display:block;font:700 clamp(26px,4vw,40px)/1 "Barlow Semi Condensed",sans-serif}
+.figs span{font-size:13px;opacity:.85}
+.figs .hot b{color:var(--acc)}
+.res{background:var(--bg);color:var(--ink);border-radius:10px;padding:clamp(14px,2vw,22px);margin-top:16px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;border-top:1px solid var(--rule);align-items:center}
+.brand{font:700 17px "Barlow Semi Condensed",sans-serif}
+.ser{font-size:14px;color:var(--mut)}
+.size{font:700 20px "Barlow Semi Condensed",sans-serif}
+.meter{height:8px;background:var(--soft);border-radius:4px;margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--band)}
+.meter i.hi{background:var(--acc)}
+.note{font-size:13px;color:var(--mut)}
+.warn{color:var(--bad);font-size:14px;margin:8px 0 0}
+.dec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:14px}
+.ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ex button{font-weight:500;font-size:14px;min-height:36px;font-family:ui-monospace,Menlo,monospace}
+.card{border:1px solid var(--rule);border-radius:10px;padding:16px;margin-top:16px;background:var(--bg)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px 20px;margin-top:8px}
+.kv div span{display:block;font-size:13px;color:var(--mut)}
+.kv div b{font:600 18px "Barlow Semi Condensed",sans-serif}
+.alt{background:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mut)}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.cmp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);margin-top:18px;align-items:start}
+@media(max-width:860px){.two,.cmp{grid-template-columns:minmax(0,1fr)}}
+.pic{background:var(--soft);border-radius:10px;aspect-ratio:9/5;display:grid;place-items:center;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:contain;background:#fff}
+.pic svg{width:100%;height:100%}
+.v{font-weight:600}.v.ok{color:var(--ok)}.v.mid{color:var(--mid)}.v.bad{color:var(--bad)}.v.na{color:var(--mut)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:18px}
+.gal article{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--bg)}
+.gal article>div:last-child{padding:12px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{min-height:32px;padding:0 8px;font-size:13px;font-weight:500}
+textarea{min-height:280px;font:13px/1.4 ui-monospace,Menlo,monospace}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mut)}
+code{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.meter i{transition:width .25s}html{scroll-behavior:smooth}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band top">
+ <div class="wrap">
+  <h1>Équivalences motoréducteurs</h1>
+  <p>Calculez le besoin ou collez une référence, puis comparez les fixations de sortie entre SEW, Nord, Bonfiglioli, Motovario et les réducteurs génériques NMRV pour savoir si un modèle peut en remplacer un autre sans modifier la machine.</p>
+  <nav class="scroll"><a href="#calcul">Calcul</a><a href="#decodeur">Décodeur</a><a href="#comparateur">Comparateur de fixations</a><a href="#catalogue">Catalogue</a><a href="#iec">Moteurs IEC</a><a href="#base">Base de données</a></nav>
+  <div class="grid" id="calcul">
+   <form id="f" autocomplete="off">
+    <div class="full">
+     <label id="tl">Type de réducteur</label>
+     <div class="seg" id="types" role="group" aria-labelledby="tl"></div>
+    </div>
+    <label>Puissance moteur (kW)<select id="p"></select></label>
+    <label>Moteur (vitesse entrée)
+     <select id="n1">
+      <option value="2850">2 pôles · 2850 tr/min</option>
+      <option value="1400" selected>4 pôles · 1400 tr/min</option>
+      <option value="920">6 pôles · 920 tr/min</option>
+      <option value="700">8 pôles · 700 tr/min</option>
+     </select>
+    </label>
+    <label>Vitesse de sortie (tr/min)<input id="n2" type="number" inputmode="decimal" min="0.5" step="any" value="47"></label>
+    <label>Facteur de service
+     <select id="fs">
+      <option value="1">1,0 · charge uniforme, &lt; 8 h/j</option>
+      <option value="1.25">1,25 · uniforme 8–16 h/j</option>
+      <option value="1.4" selected>1,4 · chocs modérés</option>
+      <option value="1.75">1,75 · chocs modérés 24 h/j</option>
+      <option value="2">2,0 · chocs forts</option>
+     </select>
+    </label>
+    <label class="full">Montage sortie
+     <select id="mt">
+      <option value="pied">Pattes + arbre plein</option>
+      <option value="bride">Bride + arbre plein</option>
+      <option value="creux">Arbre creux + bras de couple</option>
+      <option value="creuxb">Arbre creux + bride</option>
+     </select>
+    </label>
+   </form>
+   <div>
+    <div class="figs">
+     <div><span>Rapport i</span><b id="oi">–</b></div>
+     <div><span>Couple de sortie M2</span><b id="om">–</b></div>
+     <div class="hot"><span>Couple requis M2 × fs</span><b id="or">–</b></div>
+    </div>
+    <div class="res" id="res" aria-live="polite"><p>Chargement de la base…</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="decodeur">
+ <div class="wrap">
+  <h2>Partir d'une référence existante</h2>
+  <p class="note">Collez la désignation de la plaque signalétique. Le décodeur reconnaît SEW (R, F, K, S, W + moteur DR/DT), Nord (SK…), Bonfiglioli (C, A, F, VF, W + moteur BN) et NMRV, met à jour le calcul et ouvre le comparateur sur ce modèle.</p>
+  <div class="dec">
+   <input id="ref" placeholder="ex. KA47 DRN90L4" aria-label="Désignation à décoder">
+   <button class="pri" id="go" type="button">Décoder</button>
+  </div>
+  <div class="ex" id="exs"></div>
+  <div id="decout"></div>
+ </div>
+</section>
+
+<section class="band alt" id="comparateur">
+ <div class="wrap">
+  <h2>Les fixations de sortie sont-elles compatibles ?</h2>
+  <p class="note">Choisissez le réducteur en place et son type de sortie. Le tableau compare, marque par marque, le modèle de couple équivalent et celui qui a le même diamètre d'arbre.</p>
+  <form id="cf" style="margin-top:14px">
+   <label>Réducteur en place<select id="ca"></select></label>
+   <label>Sortie utilisée
+    <select id="cm">
+     <option value="creux">Arbre creux</option>
+     <option value="plein">Arbre plein</option>
+    </select>
+   </label>
+  </form>
+  <div class="cmp">
+   <div id="cfiche"></div>
+   <div id="ctab"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="catalogue">
+ <div class="wrap">
+  <h2>Catalogue par marque et par série</h2>
+  <p class="note">Chaque fiche affiche la photo déposée dans le dossier <code>images/</code> du dépôt, sinon un schéma du type de réducteur. Touchez une taille pour l'ouvrir dans le comparateur.</p>
+  <div class="gal" id="gal"></div>
+ </div>
+</section>
+
+<section class="band alt" id="iec">
+ <div class="wrap two">
+  <div>
+   <h2>Moteurs IEC : bride et arbre</h2>
+   <p class="note">Valeurs normalisées CEI 60072 pour moteurs 4 pôles. Utiles pour vérifier la lanterne d'entrée (P71, P80…) d'un réducteur à brides IEC.</p>
+   <div class="scroll"><table id="iect"><thead><tr><th>Hauteur d'axe</th><th>kW (4 p)</th><th>Arbre (mm)</th><th>Bride B5 (Ø ext.)</th><th>Bride B14 (Ø ext.)</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div>
+   <h2>Clavettes DIN 6885</h2>
+   <p class="note">À diamètre d'arbre égal, la clavette est la même chez tous les fabricants : seul le diamètre décide de la compatibilité de l'accouplement.</p>
+   <div class="scroll"><table id="clt"><thead><tr><th>Ø arbre (mm)</th><th>Clavette b × h</th></tr></thead><tbody></tbody></table></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="base">
+ <div class="wrap">
+  <h2>Base de données des modèles</h2>
+  <p class="note">La base vient du fichier <code>data/modeles.json</code> du dépôt. Les couples et diamètres sont des ordres de grandeur, marqués « indicatif » : remplacez-les par les valeurs des catalogues et passez <code>"source"</code> à <code>"catalogue"</code>. Les champs <code>bride</code> (<code>{"p":Ø ext,"m":entraxe trous,"n":centrage,"s":Ø trous}</code>), <code>pattes</code> et <code>h</code> (hauteur d'axe) sont vides : remplissez-les et le comparateur les prendra en compte.</p>
+  <details>
+   <summary>Modifier la base dans ce navigateur (JSON)</summary>
+   <textarea id="db" spellcheck="false" aria-label="Base de modèles au format JSON"></textarea>
+   <div class="btns">
+    <button class="pri" id="save" type="button">Appliquer</button>
+    <button id="copy" type="button">Copier</button>
+    <button id="reset" type="button">Recharger le fichier du dépôt</button>
+   </div>
+   <p class="note" id="dbmsg">Les modifications restent dans ce navigateur. Pour les partager, collez le JSON dans <code>data/modeles.json</code> sur GitHub.</p>
+  </details>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">Présélection uniquement : validez couple nominal, charge radiale, tolérances d'arbre (H7 / k6), bride et entraxes de pattes dans le catalogue du fabricant avant commande. Leroy Merlin et Sermes distribuent surtout des réducteurs à roue et vis de type NMRV, rangés sous « Générique NMRV ». Marques citées à titre de référence ; aucune affiliation.</div>
+</footer>
+
+<script>
+{
+const TYPES=[
+ {k:'coax',n:'Coaxial',d:'Engrenages hélicoïdaux, arbres alignés',eta:i=>i<=8?0.97:i<=60?0.96:0.94},
+ {k:'par',n:'Arbres parallèles',d:'Pendulaire, arbre creux fréquent',eta:i=>i<=60?0.96:0.94},
+ {k:'cone',n:'Orthogonal conique',d:'Couple conique + hélicoïdal, renvoi 90°',eta:()=>0.95},
+ {k:'vish',n:'Roue et vis + hélicoïdal',d:'Pré-étage + vis sans fin, 90°',eta:i=>i<=60?0.85:i<=150?0.75:0.6},
+ {k:'vis',n:'Roue et vis',d:'Vis sans fin simple, 90°',eta:i=>i<=10?0.86:i<=20?0.8:i<=30?0.75:i<=50?0.66:i<=80?0.55:0.48}
+];
+const BRANDS=['SEW','Nord','Bonfiglioli','Motovario','Générique NMRV'];
+const SEWP={par:{pied:'F',bride:'FF',creux:'FA',creuxb:'FAF'},cone:{pied:'K',bride:'KF',creux:'KA',creuxb:'KAF'},vish:{pied:'S',bride:'SF',creux:'SA',creuxb:'SAF'},vis:{pied:'W',bride:'WF',creux:'WA',creuxb:'WAF'},coax:{pied:'R',bride:'RF'}};
+const PW=[0.09,0.12,0.18,0.25,0.37,0.55,0.75,1.1,1.5,2.2,3,4,5.5,7.5,11,15,18.5,22,30,37,45,55];
+const IEC=[[56,'0,06–0,09',9,120,80],[63,'0,12–0,18',11,140,90],[71,'0,25–0,37',14,160,105],[80,'0,55–0,75',19,200,120],[90,'1,1–1,5',24,200,140],[100,'2,2–3',28,250,160],[112,'4',28,250,160],[132,'5,5–7,5',38,300,200],[160,'11–15',42,350,250],[180,'18,5–22',48,350,null],[200,'30',55,400,null],[225,'37–45',60,450,null]];
+const KEYS=[[8,10,'3 × 3'],[10,12,'4 × 4'],[12,17,'5 × 5'],[17,22,'6 × 6'],[22,30,'8 × 7'],[30,38,'10 × 8'],[38,44,'12 × 8'],[44,50,'14 × 9'],[50,58,'16 × 10'],[58,65,'18 × 11'],[65,75,'20 × 12'],[75,85,'22 × 14'],[85,95,'25 × 14'],[95,110,'28 × 16'],[110,130,'32 × 18']];
+const ST={in:'eqmr.in.v1',db:'eqmr.models.v2',cmp:'eqmr.cmp.v1'};
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fr=(x,d=0)=>(+x).toLocaleString('fr-FR',{maximumFractionDigits:d});
+const key=d=>{if(!d)return '';const k=KEYS.find(r=>d>r[0]&&d<=r[1]);return k?k[2]:''};
+const slug=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const norm=s=>String(s).toUpperCase().replace(/\s|\./g,'');
+let DB=[],type='cone';
+
+/* ---------- Schéma ---------- */
+function fig(t,mode,d,flange){
+ const front=['cone','vish','vis'].includes(t),creux=mode==='creux';
+ let s=`<svg viewBox="0 0 360 200" role="img" aria-label="Schéma ${esc((TYPES.find(x=>x.k===t)||{}).n)}, sortie ${creux?'arbre creux':'arbre plein'}">`;
+ s+=`<ellipse cx="180" cy="186" rx="150" ry="7" fill="currentColor" opacity=".08"/>`;
+ // moteur
+ s+=`<rect x="10" y="66" width="12" height="68" rx="4" fill="var(--motor)" opacity=".7"/><rect x="20" y="60" width="104" height="80" rx="10" fill="var(--motor)"/>`;
+ for(let x=32;x<120;x+=10)s+=`<line x1="${x}" y1="64" x2="${x}" y2="136" stroke="#00000022" stroke-width="3"/>`;
+ s+=`<rect x="52" y="44" width="42" height="18" rx="3" fill="var(--motor)"/><rect x="20" y="60" width="104" height="14" rx="7" fill="#ffffff30"/>`;
+ if(t==='vish')s+=`<rect x="120" y="70" width="26" height="60" rx="6" fill="var(--band)" opacity=".8"/>`;
+ if(t==='coax'){
+  s+=`<rect x="122" y="46" width="100" height="108" rx="16" fill="var(--band)"/><rect x="122" y="46" width="100" height="18" rx="9" fill="#ffffff26"/>`;
+  if(flange)s+=`<rect x="220" y="34" width="10" height="132" rx="2" fill="var(--band)" opacity=".75"/>`;
+  else s+=`<rect x="118" y="150" width="112" height="12" rx="2" fill="var(--band)" opacity=".75"/>`;
+  s+=`<rect x="226" y="86" width="64" height="28" rx="3" fill="var(--acc)"/><rect x="246" y="86" width="34" height="6" fill="#00000030"/>`;
+  s+=lab(300,104,d,false);
+ }else if(t==='par'){
+  s+=`<rect x="122" y="22" width="112" height="152" rx="18" fill="var(--band)"/><rect x="122" y="22" width="112" height="18" rx="9" fill="#ffffff26"/>`;
+  if(creux){s+=`<ellipse cx="234" cy="134" rx="9" ry="30" fill="var(--acc)"/><ellipse cx="236" cy="134" rx="5" ry="18" fill="var(--bg)"/><line x1="130" y1="116" x2="232" y2="116" stroke="#ffffff70" stroke-dasharray="5 4"/><line x1="130" y1="152" x2="232" y2="152" stroke="#ffffff70" stroke-dasharray="5 4"/>`;
+   s+=flange?`<rect x="236" y="70" width="10" height="130" rx="2" fill="var(--band)" opacity=".75"/>`:`<rect x="150" y="150" width="14" height="44" rx="4" fill="var(--motor)"/>`;s+=lab(256,104,d,true)}
+  else{if(flange)s+=`<rect x="232" y="78" width="10" height="112" rx="2" fill="var(--band)" opacity=".75"/>`;s+=`<rect x="236" y="120" width="60" height="28" rx="3" fill="var(--acc)"/><rect x="254" y="120" width="32" height="6" fill="#00000030"/>`;s+=lab(256,108,d,false)}
+ }else{
+  const rx=t==='vis'?44:14;
+  s+=`<rect x="${t==='vish'?144:122}" y="36" width="${t==='vish'?110:120}" height="128" rx="${rx}" fill="var(--band)"/>`;
+  const cx=t==='vish'?199:182,cy=104;
+  if(flange){s+=`<circle cx="${cx}" cy="${cy}" r="52" fill="var(--band)" stroke="#ffffff55" stroke-width="2"/>`;for(const a of [45,135,225,315]){const r=a*Math.PI/180;s+=`<circle cx="${cx+42*Math.cos(r)}" cy="${cy+42*Math.sin(r)}" r="4" fill="var(--bg)"/>`}}
+  else if(!creux||t!=='vis')s+=`<rect x="${cx-62}" y="160" width="124" height="12" rx="2" fill="var(--band)" opacity=".75"/>`;
+  if(creux){s+=`<circle cx="${cx}" cy="${cy}" r="30" fill="var(--acc)"/><circle cx="${cx}" cy="${cy}" r="18" fill="var(--bg)"/><rect x="${cx-4}" y="${cy-24}" width="8" height="8" fill="var(--bg)"/>`;
+   if(!flange)s+=`<rect x="${cx+20}" y="${cy-6}" width="70" height="12" rx="6" fill="var(--motor)" transform="rotate(30 ${cx} ${cy})"/>`}
+  else s+=`<circle cx="${cx}" cy="${cy}" r="26" fill="var(--acc)"/><circle cx="${cx}" cy="${cy}" r="20" fill="#00000018"/><rect x="${cx-4}" y="${cy-26}" width="8" height="7" fill="#00000040"/>`;
+  s+=lab(t==='vish'?262:250,flange?44:60,d,creux,false);
+ }
+ return s+'</svg>';
+}
+function lab(x,y,d,creux,center){
+ if(!d)return '';
+ const t=`Ø ${d} ${creux?'H7':'k6'}`;
+ return `<text x="${x}" y="${y}" font-family="Barlow Semi Condensed,sans-serif" font-size="17" font-weight="700" fill="currentColor" ${center?'text-anchor="middle"':''}>${esc(t)}</text>`;
+}
+function picture(m,mode,flange){
+ const d=mode==='creux'?m.creux:m.plein;
+ const svg=fig(m.type,mode,d,flange);
+ const srcs=[`images/${m.id}.jpg`,`images/${slug(m.marque+'-'+m.serie)}.jpg`];
+ return `<div class="pic" data-src="${esc(srcs.join('|'))}">${svg}</div>`;
+}
+function hydrate(root){
+ for(const el of root.querySelectorAll('.pic[data-src]')){
+  const list=el.dataset.src.split('|');el.removeAttribute('data-src');
+  const tryNext=()=>{const u=list.shift();if(!u)return;const im=new Image();im.onload=()=>{im.alt='';el.replaceChildren(im)};im.onerror=tryNext;im.src=u};
+  tryNext();
+ }
+}
+
+/* ---------- Calcul ---------- */
+$('p').innerHTML=PW.map(v=>`<option value="${v}"${v===1.5?' selected':''}>${fr(v,2)} kW</option>`).join('');
+const drawTypes=()=>{$('types').innerHTML=TYPES.map(t=>`<button type="button" data-k="${t.k}" aria-pressed="${t.k===type}" title="${esc(t.d)}">${esc(t.n)}</button>`).join('')};
+$('types').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.k;drawTypes();calc()});
+const saved=ls.get(ST.in);
+if(saved){type=saved.type||type;for(const k of ['p','n1','n2','fs','mt'])if(saved[k]!=null)$(k).value=saved[k]}
+drawTypes();
+const of=(b,t)=>DB.filter(m=>m.marque===b&&m.type===t).sort((a,c)=>a.mn-c.mn);
+const pick=(list,req)=>list.find(m=>m.mn>=req)||null;
+const sewName=(m,mt)=>{if(m.marque!=='SEW')return m.taille;const p=SEWP[m.type]?.[mt];return p?m.taille.replace(/^[A-Z]+/,p):m.taille};
+
+function calc(){
+ const P=+$('p').value,n1=+$('n1').value,n2=+$('n2').value,fs=+$('fs').value,mt=$('mt').value;
+ ls.set(ST.in,{type,p:$('p').value,n1:$('n1').value,n2:$('n2').value,fs:$('fs').value,mt});
+ const T=TYPES.find(t=>t.k===type);
+ if(!(n2>0)){$('oi').textContent=$('om').textContent=$('or').textContent='–';$('res').innerHTML='<p>Indiquez une vitesse de sortie.</p>';return}
+ const i=n1/n2,eta=T.eta(i),M2=9550*P*eta/n2,req=M2*fs,mode=mt.startsWith('creux')?'creux':'plein';
+ $('oi').textContent=fr(i,1);$('om').textContent=fr(M2)+' Nm';$('or').textContent=fr(req)+' Nm';
+ const w=[];
+ if(type==='vis'&&i>100)w.push('Rapport > 100 : une roue et vis simple ne suffit pas, passez en « roue et vis + hélicoïdal ».');
+ if(type==='vis'&&i<5)w.push('Rapport < 5 : hors plage d\'une roue et vis.');
+ if(i>300)w.push('Rapport > 300 : prévoir un double réducteur ou un moteur 6/8 pôles.');
+ if(i<2)w.push('Rapport < 2 : un réducteur n\'est peut-être pas nécessaire.');
+ if(type==='coax'&&mode==='creux')w.push('Les coaxiaux n\'existent qu\'en arbre plein : choisissez « arbres parallèles » pour un arbre creux.');
+ const rows=BRANDS.map(b=>{
+  const list=of(b,type);if(!list.length)return '';
+  const m=pick(list,req);let mid,btn='';
+  if(!m){const last=list[list.length-1];mid=`<div class="warn">Au-delà de la plus grande taille connue (${esc(last.taille)}, ~${fr(last.mn)} Nm)</div>`}
+  else{const u=Math.min(100,req/m.mn*100),d=m[mode];
+   mid=`<div class="size">${esc(sewName(m,mt))}</div><div class="note">~${fr(m.mn)} Nm · utilisation ${fr(u)} % · ${d?'arbre '+mode+' Ø '+d:'pas d\'arbre '+mode}</div><div class="meter"><i class="${u>85?'hi':''}" style="width:${u}%"></i></div>`;
+   btn=`<button type="button" class="lnk" data-cmp="${esc(m.id)}" data-mode="${mode}">Comparer</button>`}
+  return `<div class="row"><div><div class="brand">${esc(b)}</div><div class="ser">${esc(list[0].serie)}</div></div><div>${mid}</div><div>${btn}</div></div>`}).join('');
+ $('res').innerHTML=`<h3>${esc(T.n)} · rendement estimé ${fr(eta*100)} %</h3>${w.map(x=>`<p class="warn">${esc(x)}</p>`).join('')}${rows||'<p class="note">Aucun modèle de ce type dans la base.</p>'}<p class="note">Couples nominaux indicatifs, à confirmer au catalogue.</p>`;
+}
+for(const id of ['p','n1','n2','fs','mt'])$(id).addEventListener('input',calc);
+$('res').addEventListener('click',e=>{const b=e.target.closest('[data-cmp]');if(b)openCmp(b.dataset.cmp,b.dataset.mode)});
+for(const f of ['f','cf'])$(f).addEventListener('submit',e=>e.preventDefault());
+
+/* ---------- Comparateur ---------- */
+function fillSelect(){
+ $('ca').innerHTML=BRANDS.map(b=>{const l=DB.filter(m=>m.marque===b);return l.length?`<optgroup label="${esc(b)}">${l.map(m=>`<option value="${esc(m.id)}">${esc(m.taille)} · ${esc(m.serie)}</option>`).join('')}</optgroup>`:''}).join('');
+}
+function verdict(a,b,mode){
+ const da=a[mode],db=b[mode];
+ if(!db)return ['na',`Pas d'arbre ${mode}`];
+ if(!da)return ['na','—'];
+ if(da===db)return ['ok','Même Ø, même clavette'];
+ if(mode==='creux'&&db>da)return ['mid',`Ø ${db} > ${da} : douille de réduction ou arbre client à refaire`];
+ return ['bad',`Ø ${db} ≠ ${da} : arbre ou accouplement à modifier`];
+}
+function flangeTxt(f){return f?`Ø${f.p} · entraxe ${f.m} · centrage ${f.n}${f.s?' · trous Ø'+f.s:''}`:'non renseignée'}
+function flangeCmp(a,b){if(!a.bride||!b.bride)return '';const ok=['p','m','n','s'].every(k=>a.bride[k]==null||b.bride[k]==null||a.bride[k]===b.bride[k]);return ok?'<span class="v ok">bride identique</span>':'<span class="v bad">bride différente</span>'}
+function renderCmp(){
+ const a=DB.find(m=>m.id===$('ca').value);if(!a)return;
+ let mode=$('cm').value;
+ ls.set(ST.cmp,{id:a.id,mode});
+ const T=TYPES.find(t=>t.k===a.type)||{n:a.type};
+ const d=a[mode];
+ $('cfiche').innerHTML=`<div class="card">${picture(a,mode,false)}<h3 style="margin-top:12px">${esc(a.marque)} ${esc(a.taille)}</h3><div class="ser">${esc(T.n)} · série ${esc(a.serie)}</div>
+  <div class="kv"><div><span>Couple nominal</span><b>~${fr(a.mn)} Nm</b></div><div><span>Arbre plein</span><b>${a.plein?'Ø '+a.plein+' k6':'—'}</b></div><div><span>Arbre creux</span><b>${a.creux?'Ø '+a.creux+' H7':'—'}</b></div><div><span>Clavette (${mode})</span><b>${d?key(d):'—'}</b></div><div><span>Bride de sortie</span><b>${esc(flangeTxt(a.bride))}</b></div><div><span>Hauteur d'axe</span><b>${a.h?a.h+' mm':'non renseignée'}</b></div></div>
+  <p class="note">Source des cotes : ${esc(a.source)}${a.source==='indicatif'?' — à vérifier au catalogue':''}.</p></div>`;
+ hydrate($('cfiche'));
+ if(!d){$('ctab').innerHTML=`<div class="card"><p>Ce modèle n'existe pas en arbre ${esc(mode)} dans la base.</p></div>`;return}
+ const rows=BRANDS.filter(b=>b!==a.marque).map(b=>{
+  const list=of(b,a.type);if(!list.length)return `<tr><td><b>${esc(b)}</b></td><td colspan="4" class="note">Pas de série de ce type</td></tr>`;
+  const byT=pick(list,a.mn*0.95);const byD=list.filter(m=>m[mode]===d&&m.mn>=a.mn*0.95)[0]||list.filter(m=>m[mode]===d).pop();
+  const set=[byT,byD].filter((m,i,arr)=>m&&arr.indexOf(m)===i);
+  if(!set.length)return `<tr><td><b>${esc(b)}</b></td><td colspan="4" class="note">Couple hors gamme connue</td></tr>`;
+  return set.map((m,i)=>{const[v,txt]=verdict(a,m,mode);const lowT=m.mn<a.mn*0.95;
+   return `<tr><td>${i?'':`<b>${esc(b)}</b>`}</td><td>${esc(sewName(m,mode==='creux'?'creux':'pied'))}<div class="note">${m===byT?'couple équivalent':'même Ø'}</div></td><td>~${fr(m.mn)} Nm${lowT?'<div class="v bad">couple inférieur</div>':''}</td><td>${m[mode]?'Ø '+m[mode]:'—'}</td><td><span class="v ${v}">${esc(txt)}</span> ${flangeCmp(a,m)}</td></tr>`}).join('')}).join('');
+ $('ctab').innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Marque</th><th>Modèle</th><th>Couple</th><th>Ø ${esc(mode)}</th><th>Fixation de sortie</th></tr></thead><tbody>${rows}</tbody></table></div>
+ <p class="note">Même Ø = même clavette DIN 6885 et même tolérance (H7 pour un arbre creux, k6 pour un arbre plein) : l'accouplement côté machine se remonte tel quel. Bride, entraxe des pattes, hauteur d'axe et bras de couple restent à contrôler : ils diffèrent presque toujours d'une marque à l'autre${DB.some(m=>m.bride)?'':' et ne sont pas encore renseignés dans la base'}.</p>`;
+}
+function openCmp(id,mode){$('ca').value=id;if(mode)$('cm').value=mode;renderCmp();$('comparateur').scrollIntoView()}
+$('ca').addEventListener('input',renderCmp);$('cm').addEventListener('input',renderCmp);
+
+/* ---------- Catalogue ---------- */
+function gallery(){
+ const groups=[];for(const b of BRANDS)for(const t of TYPES){const l=of(b,t.k);if(l.length)groups.push({b,t,l})}
+ $('gal').innerHTML=groups.map(g=>{const m=g.l[Math.floor(g.l.length/2)],mode=m.creux?'creux':'plein';
+  return `<article>${picture({...m,id:'_'},mode,false).replace(`images/_.jpg|`,'')}<div><h3>${esc(g.b)} · ${esc(g.l[0].serie)}</h3><div class="ser">${esc(g.t.n)} · ${g.l.length} tailles · ${fr(g.l[0].mn)} à ${fr(g.l[g.l.length-1].mn)} Nm</div><div class="chips">${g.l.map(x=>`<button type="button" data-cmp="${esc(x.id)}" data-mode="${x.creux?'creux':'plein'}">${esc(x.taille)}</button>`).join('')}</div></div></article>`}).join('');
+ hydrate($('gal'));
+}
+$('gal').addEventListener('click',e=>{const b=e.target.closest('[data-cmp]');if(b)openCmp(b.dataset.cmp,b.dataset.mode)});
+
+/* ---------- Décodeur ---------- */
+const EX=['KA47 DRN90L4','RF67 DRN100LS4','SA57/T DRS80M4','SK 9032.1 AZSH - 90LP/4','SK 1SI50 - 71S/4','C41 2 P 25.4 P90 B5','A30 3 UH35 45.3 S1 M2SA4','VF49 F1 28 P71 B14','W75 U 30 P80 B5','NMRV 050 i=30 71B14'];
+$('exs').innerHTML=EX.map(x=>`<button type="button">${esc(x)}</button>`).join('');
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('ref').value=b.textContent;decode()});
+$('go').addEventListener('click',decode);
+$('ref').addEventListener('keydown',e=>{if(e.key==='Enter')decode()});
+function decode(){
+ const raw=$('ref').value.trim(),s=raw.toUpperCase().replace(/,/g,'.');
+ if(!s){$('decout').innerHTML='';return}
+ const r={brand:null,type:null,size:null,i:null,frame:null,poles:null,mount:'',notes:[]};let m;
+ if(m=s.match(/^(R|RX|F|K|S|W)(F|A|AF|AZ|AT|AB|H|HF|T|Z|V|AH)?\s?(\d{2,3})\b/)){
+  const sz=m[3];if(/7$/.test(sz)||['19','29','10','20','30'].includes(sz)&&'KW'.includes(m[1])){
+   r.brand='SEW';r.type={R:'coax',RX:'coax',F:'par',K:'cone',S:'vish',W:'vis'}[m[1]];r.size=m[1]+sz;
+   const suf=m[2]||'';r.mount=/A|H/.test(suf)?(suf.includes('F')?'creuxb':'creux'):suf.includes('F')?'bride':'pied';
+   const mo=s.match(/\b(DRN|DRE|DRS|DRP|DRU|DRM|DR|DT|DV|DFV|EDR)\s?(\d{2,3})([A-Z]{0,3})?(\d)\b/);if(mo){r.frame=+mo[2];r.poles=+mo[4]}
+  }
+ }
+ if(!r.brand&&(m=s.match(/SK\s?([0-9A-Z.]+)/))){
+  r.brand='Nord';const c=m[1];r.size='SK '+c;
+  if(/SM?I/.test(c))r.type='vis';else if(/82(NB)?$/.test(c))r.type='par';else if(/^9\d{3,4}\.1$/.test(c))r.type='cone';else if(/^\d20\d{2}$|^\d{2}0\d{2,3}$/.test(c))r.type='vish';else r.type='coax';
+  const mo=s.match(/[-\s](\d{2,3})\s?[A-Z]{1,3}\/(\d)/);if(mo){r.frame=+mo[1];r.poles=+mo[2]}
+  const head=s.split('-')[0].replace(/SK\s?\S+/,'');if(/\bA|AZ|AX/.test(head))r.mount=/F/.test(head)?'creuxb':'creux';
+ }
+ if(!r.brand&&(m=s.match(/^N?MRV\s?0?(\d{2,3})/))){r.brand='Générique NMRV';r.type=/PC/.test(s)?'vish':'vis';r.size='NMRV '+m[1].padStart(3,'0');r.mount='creux'}
+ if(!r.brand&&(m=s.match(/^(VFR|WR|VF|W|AS|C|A|F|S)\s?(\d{2,3})\s?(\d)?\b/))){
+  r.brand='Bonfiglioli';const se=m[1];r.size=se+m[2];
+  r.type={C:'coax',AS:'coax',A:'cone',F:'par',S:'par',VF:'vis',W:'vis',VFR:'vish',WR:'vish'}[se];
+  if(m[3]&&['C','A','F'].includes(se))r.notes.push(m[3]+' trains d\'engrenages');
+  const rest=s.slice(m[0].length),ra=rest.match(/\b(\d{1,3}\.\d)\b/)||rest.match(/\b(\d{1,3})\b(?=\s*(P\d|S\d|$|\s))/);
+  if(ra&&+ra[1]>=3&&+ra[1]<=300)r.i=+ra[1];
+  if(/\bUH|\bH\d/.test(s)||['VF','W','VFR','WR'].includes(se))r.mount='creux';
+  const mo=s.match(/\b(BN|BE)\s?(\d{2,3})[A-Z]{0,2}\s?(\d)\b/);if(mo){r.frame=+mo[2];r.poles=+mo[3]}
+ }
+ if(!r.i){const ri=s.match(/I\s?=\s?(\d+(?:\.\d+)?)/);if(ri)r.i=+ri[1]}
+ if(!r.frame){const io=s.match(/\bP(56|63|71|80|90|100|112|132|160|180)\b/)||s.match(/\b(56|63|71|80|90|100|112|132)\s?B(5|14)\b/);if(io){r.frame=+io[1];r.notes.push('entrée IEC '+io[1])}}
+ if(/B14/.test(s))r.notes.push('bride B14');else if(/B5/.test(s))r.notes.push('bride B5');
+ if(!r.brand){$('decout').innerHTML=`<div class="card"><h3>Désignation non reconnue</h3><p class="note">Vérifiez l'orthographe, ou choisissez le type et les vitesses à la main dans le calcul.</p></div>`;return}
+ const T=TYPES.find(t=>t.k===r.type);
+ const hit=DB.find(x=>x.marque===r.brand&&x.type===r.type&&(norm(x.taille)===norm(r.size)||norm(x.taille).startsWith(norm(r.size))));
+ const kv=[['Marque',r.brand],['Type',T?T.n:'?'],['Taille',r.size],['Couple nominal',hit?'~'+fr(hit.mn)+' Nm':'non renseigné'],['Rapport',r.i?fr(r.i,2):'non indiqué'],['Moteur',r.frame?'hauteur d\'axe '+r.frame+(r.poles?' · '+r.poles+' pôles':''):'non indiqué']];
+ $('decout').innerHTML=`<div class="card"><h3>${esc(raw)}</h3><div class="kv">${kv.map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>${r.notes.length?`<p class="note">${esc(r.notes.join(' · '))}</p>`:''}<p class="note">${hit?'Le calcul et le comparateur de fixations ont été mis à jour avec ce modèle.':'Taille absente de la base : seul le calcul a été mis à jour.'}</p>${hit?'<button type="button" class="lnk" id="tocmp">Voir les fixations compatibles</button>':''}</div>`;
+ type=r.type;if(r.mount)$('mt').value=r.mount;
+ if(r.poles){const map={2:2850,4:1400,6:920,8:700};if(map[r.poles])$('n1').value=map[r.poles]}
+ if(r.i)$('n2').value=Math.round(+$('n1').value/r.i*10)/10;
+ drawTypes();calc();
+ if(hit){$('ca').value=hit.id;$('cm').value=(r.mount.startsWith('creux')&&hit.creux)||!hit.plein?'creux':'plein';renderCmp();$('tocmp').addEventListener('click',()=>$('comparateur').scrollIntoView())}
+}
+
+/* ---------- Tables ---------- */
+$('iect').tBodies[0].innerHTML=IEC.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]??'—'}</td></tr>`).join('');
+$('clt').tBodies[0].innerHTML=KEYS.map(r=>`<tr><td>${r[0]} à ${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+/* ---------- Base ---------- */
+function apply(list){
+ DB=list;$('db').value='[\n'+DB.map(m=>JSON.stringify(m)).join(',\n')+'\n]';
+ fillSelect();const c=ls.get(ST.cmp);
+ if(c&&DB.some(m=>m.id===c.id)){$('ca').value=c.id;$('cm').value=c.mode}else{$('ca').value='sew-k47'}
+ calc();renderCmp();gallery();
+}
+async function loadFile(){
+ const r=await fetch('data/modeles.json',{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
+}
+$('save').addEventListener('click',()=>{try{const j=JSON.parse($('db').value);if(!Array.isArray(j))throw new Error('la base doit être un tableau');apply(j);$('dbmsg').textContent=ls.set(ST.db,j)?'Base appliquée et gardée dans ce navigateur.':'Base appliquée (stockage indisponible).'}catch(e){$('dbmsg').textContent='JSON invalide : '+e.message}});
+$('reset').addEventListener('click',async()=>{ls.del(ST.db);try{apply(await loadFile());$('dbmsg').textContent='Fichier du dépôt rechargé.'}catch(e){$('dbmsg').textContent='Lecture impossible : '+e.message}});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('db').value);$('dbmsg').textContent='Base copiée.'}catch(e){$('db').select();$('dbmsg').textContent='Copie refusée : texte sélectionné, utilisez Ctrl+C.'}});
+(async()=>{
+ const local=ls.get(ST.db);
+ if(Array.isArray(local)&&local.length){apply(local);$('dbmsg').textContent='Base modifiée dans ce navigateur. « Recharger le fichier du dépôt » revient à la version GitHub.';return}
+ try{apply(await loadFile())}catch(e){$('res').innerHTML=`<p class="warn">Impossible de lire data/modeles.json (${esc(e.message)}). Ouvrez la page depuis GitHub Pages ou un serveur web, pas en double-cliquant sur le fichier.</p>`}
+})();
+}
+</script>
+</body>
+</html>
